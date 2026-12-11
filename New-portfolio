@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بورتفوليو الأعمال التعليمية والتفاعلية | أحمد المحسيري</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b192c;
+      --bg-gradient: linear-gradient(135deg, #0b192c 0%, #102a43 55%, #0f3d56 100%);
+      --surface: #ffffff;
+      --surface-soft: #f4f8fb;
+      --primary: #0ea5e9;
+      --primary-dark: #0284c7;
+      --accent: #14b8a6;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--surface-soft);
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    /* Header */
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .brand-text h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-dark);
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--bg-gradient);
+      color: #ffffff;
+      padding: 64px 5% 72px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(14, 165, 233, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto 28px;
+      color: #cbd5e1;
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 26px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      transition: background 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* Container & Sections */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 5%;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-header h2 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.12);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #e0f2fe;
+      color: var(--primary-dark);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+
+    .card-tag {
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 18px;
+      border-radius: 11px;
+      background: #f0f9ff;
+      color: var(--primary-dark);
+      border: 1px solid #bae6fd;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .card-link:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Skills Strip */
+    .skills-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      margin-top: 44px;
+      box-shadow: var(--shadow);
+    }
+
+    .skills-box h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .skill-pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 28px 5%;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">⚛</div>
+      <div class="brand-text">
+        <h2>أحمد المحسيري</h2>
+        <span>مطوّر محتوى تعليمي رقمي ومصمم تجارب تفاعلية</span>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#projects">نماذج الأعمال</a>
+      <a href="#skills">المهارات والأدوات</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-badge">بورتفوليو التصميم التعليمي والتطوير التفاعلي</div>
+    <h1>تحويل المفاهيم العلمية والرياضية إلى تجارب رقمية تفاعلية</h1>
+    <p>
+      مجموعة مختارة من السيناريوهات التعليمية (Storyboards)، والأسئلة التفاعلية للتقييم الذاتي، والدروس والألعاب التعليمية المصممة لتعزيز فهم الطلبة وتفاعلهم.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">استكشف نماذج الأعمال</a>
+      <a href="https://ahmad003-creator.github.io/Math-game/" target="_blank" rel="noopener noreferrer" class="btn-outline">جرّب اللعبة التعليمية مباشرة ↗</a>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <main class="container" id="projects">
+    <div class="section-header">
+      <h2>نماذج الأعمال والمشاريع</h2>
+      <p>اضغط على أي مشروع لمعاينته مباشرة</p>
+    </div>
+
+    <div class="grid">
+
+      <!-- Card 1: Storyboard 1 -->
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <div class="card-icon">📝</div>
+            <span class="card-tag">التصميم التعليمي</span>
+          </div>
+          <h3>سيناريو تعليمي (1)</h3>
+          <p>
+            تصميم سيناريو تعليمي متكامل (Storyboard) يوضح تسلسل العرض، الأهداف التعليمية، التفاعل البصري، ونصوص السرد التعليمي.
+          </p>
+        </div>
+        <a href="https://docs.google.com/document/d/1NRa2uVA_o8_K4F6A8v6a-h-3ozPuJchf/edit?usp=sharing&ouid=118327531635023498712&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="card-link">
+          عرض السيناريو التعليمي (1) ↗
+        </a>
+      </article>
+
+      <!-- Card 2: Storyboard 2 -->
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <div class="card-icon">📋</div>
+            <span class="card-tag">التصميم التعليمي</span>
+          </div>
+          <h3>سيناريو تعليمي (2)</h3>
+          <p>
+            نموذج سيناريو تعليمي تطبيقي يركّز على تبسيط المفاهيم وتنظيم العناصر التفاعلية والتقويمية داخل الدرس الرقمي.
+          </p>
+        </div>
+        <a href="https://docs.google.com/document/d/1v5SgTfxOgQaBl-am561kxSuWb0F0I6I6/edit?usp=sharing&ouid=118327531635023498712&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="card-link">
+          عرض السيناريو التعليمي (2) ↗
+        </a>
+      </article>
+
+      <!-- Card 3: Interactive Questions -->
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <div class="card-icon">✅</div>
+            <span class="card-tag">التقييم التفاعلي</span>
+          </div>
+          <h3>ملف الأسئلة التفاعلية والتقييم الذاتي</h3>
+          <p>
+            عرض تفاعلي مصمم لقياس فهم الطلبة وتقديم تغذية راجعة فورية تساعد المتعلم على التقييم الذاتي خطوة بخطوة.
+          </p>
+        </div>
+        <a href="https://docs.google.com/presentation/d/1cGoBmmsfcspKbBY-rMwfF5C580_U5Gaf/edit?usp=sharing&ouid=118327531635023498712&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="card-link">
+          فتح ملف الأسئلة التفاعلية ↗
+        </a>
+      </article>
+
+      <!-- Card 4: Interactive Math Lesson -->
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <div class="card-icon">📐</div>
+            <span class="card-tag">محتوى تفاعلي HTML5</span>
+          </div>
+          <h3>درس رياضيات تفاعلي</h3>
+          <p>
+            وحدة تعليمية تفاعلية مبنية بتقنيات الويب لعرض مفاهيم الرياضيات بصورة بصرية مبسطة وتفاعلية.
+          </p>
+        </div>
+        <a href="https://ahmad003-creator.github.io/portfolio/" target="_blank" rel="noopener noreferrer" class="card-link">
+          معاينة درس الرياضيات التفاعلي ↗
+        </a>
+      </article>
+
+      <!-- Card 5: Educational Game -->
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <div class="card-icon">🎮</div>
+            <span class="card-tag">التعلّم باللعب</span>
+          </div>
+          <h3>لعبة تعليمية تفاعلية</h3>
+          <p>
+            لعبة تعليمية رقمية في الرياضيات مصممة لتحفيز الطلبة ودمج التحدي والمنافسة الإيجابية مع ترسيخ المهارات الحسابية.
+          </p>
+        </div>
+        <a href="https://ahmad003-creator.github.io/Math-game/" target="_blank" rel="noopener noreferrer" class="card-link">
+          تشغيل اللعبة التعليمية ↗
+        </a>
+      </article>
+
+    </div>
+
+    <!-- Skills Section -->
+    <section class="skills-box" id="skills">
+      <h3>الأدوات والمهارات التقنية والتعليمية</h3>
+      <div class="skills-list">
+        <span class="skill-pill">Articulate Storyline</span>
+        <span class="skill-pill">H5P Interactive Content</span>
+        <span class="skill-pill">HTML5 / CSS3 / JavaScript</span>
+        <span class="skill-pill">Instructional Design & Storyboarding</span>
+        <span class="skill-pill">Interactive Simulations & Gamification</span>
+        <span class="skill-pill">تطوير المحتوى العلمي (فيزياء ورياضيات)</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 أحمد المحسيري — بورتفوليو التصميم التعليمي وتطوير المحتوى التفاعلي
+  </footer>
+
+</body>
+</html>
